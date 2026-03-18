@@ -17,7 +17,7 @@ function cleanText(value) {
   return String(value || "")
     .trim()
     .replace(/\s+/g, " ")
-    .slice(0, 80);
+    .slice(0, 120);
 }
 
 function normalizeKey(value) {
@@ -61,15 +61,14 @@ export default async (request) => {
 
         const existing = data.entries.find((item) => item.key === key);
         if (existing) {
-          existing.mentions = Number(existing.mentions || 0) + 1;
+          existing.count = Number(existing.count || 0) + 1;
           existing.updatedAt = Date.now();
         } else {
           data.entries.unshift({
             id: id(),
             key,
             text,
-            mentions: 1,
-            likes: 0,
+            count: 1,
             createdAt: Date.now(),
             updatedAt: Date.now()
           });
@@ -87,7 +86,7 @@ export default async (request) => {
         const entry = data.entries.find((item) => item.id === entryId);
         if (!entry) return json({ error: "Entry not found." }, 404);
 
-        entry.likes = Number(entry.likes || 0) + 1;
+        entry.count = Number(entry.count || 0) + 1;
         entry.updatedAt = Date.now();
         await store.setJSON(poll, data);
         return json(data);

@@ -5,462 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>#Risefor65 Gratitude Word Wall</title>
   <style>
-    :root{
-      --midnight:#2D1B4E;
-      --plum:#4A2D7A;
-      --lavender:#9B7EC8;
-      --rose:#C4829A;
-      --pink:#E8C4D0;
-      --cream:#FAF0F5;
-      --white:#ffffff;
-      --border:rgba(255,255,255,.16);
-      --shadow:0 18px 50px rgba(0,0,0,.22);
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:Arial, Helvetica, sans-serif;
-      background:linear-gradient(-45deg,var(--midnight),var(--plum),var(--lavender),var(--rose));
-      background-size:400% 400%;
-      animation:sky 18s ease infinite;
-      color:var(--white);
-      min-height:100vh;
-      padding:14px;
-    }
-    @keyframes sky{
-      0%{background-position:0% 50%}
-      50%{background-position:100% 50%}
-      100%{background-position:0% 50%}
-    }
-    .wrap{max-width:760px;margin:0 auto}
-    .card{
-      background:rgba(0,0,0,.28);
-      backdrop-filter:blur(8px);
-      border:1px solid var(--border);
-      border-radius:24px;
-      box-shadow:var(--shadow);
-      overflow:hidden;
-    }
-    .banner{
-      background:linear-gradient(90deg, rgba(155,126,200,.96), rgba(196,130,154,.96), rgba(232,196,208,.96));
-      color:#2a143e;
-      padding:12px 16px;
-      font-weight:700;
-      text-align:center;
-      letter-spacing:.15px;
-      font-size:19px;
-      line-height:1.25;
-    }
-    .content{padding:12px 14px 16px}
-    .puzzle{
-      margin:2px 0 10px;
-    }
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(10, minmax(0,1fr));
-      gap:4px;
-      max-width:470px;
-      margin:0 auto;
-    }
-    .cell{
-      aspect-ratio:1/1;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      border-radius:8px;
-      background:rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.08);
-      font-weight:700;
-      font-size:16px;
-      letter-spacing:.02em;
-      color:rgba(255,255,255,.95);
-    }
-    .cell.hot{
-      background:rgba(255,255,255,.06);
-      box-shadow:none;
-    }
-    .submit-box{
-      background:rgba(255,255,255,.08);
-      border:1px solid rgba(255,255,255,.12);
-      border-radius:18px;
-      padding:12px;
-      margin:10px 0 12px;
-    }
-    .form-row{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-    input[type="text"]{
-      flex:1 1 300px;
-      border:none;
-      outline:none;
-      border-radius:14px;
-      padding:13px 15px;
-      background:rgba(255,255,255,.94);
-      color:#2a143e;
-      font-size:15px;
-    }
-    button{
-      border:none;
-      border-radius:14px;
-      padding:13px 16px;
-      font-size:15px;
-      font-weight:700;
-      cursor:pointer;
-      background:linear-gradient(90deg,var(--lavender),var(--pink));
-      color:#2a143e;
-      transition:transform .15s ease, opacity .2s ease;
-    }
-    button:hover{transform:translateY(-1px)}
-    button:disabled{opacity:.6;cursor:not-allowed;transform:none}
-    .helper{
-      margin-top:8px;
-      font-size:13px;
-      opacity:.82;
-      line-height:1.45;
-    }
-    .status{
-      margin-top:8px;
-      min-height:18px;
-      font-size:13px;
-      opacity:.85;
-    }
-    .wall-head{
-      display:flex;
-      justify-content:space-between;
-      align-items:end;
-      gap:12px;
-      margin-bottom:10px;
-      flex-wrap:wrap;
-    }
-    .wall-head h3{
-      margin:0;
-      font-size:16px;
-      color:var(--cream);
-    }
-    .count{
-      font-size:13px;
-      opacity:.78;
-      line-height:1.45;
-    }
-    .entries{display:grid;gap:10px}
-    .entry{
-      background:rgba(255,255,255,.09);
-      border:1px solid rgba(255,255,255,.12);
-      border-radius:18px;
-      padding:13px 14px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:14px;
-    }
-    .entry-word{
-      font-size:18px;
-      font-weight:700;
-      text-transform:none;
-      word-break:break-word;
-    }
-    .entry-meta{
-      margin-top:4px;
-      font-size:12px;
-      opacity:.72;
-      line-height:1.4;
-    }
-    .like-btn{
-      flex:0 0 auto;
-      background:rgba(255,255,255,.12);
-      color:#fff;
-      border:1px solid rgba(255,255,255,.14);
-      padding:10px 14px;
-      min-width:72px;
-    }
-    .empty{
-      padding:18px;
-      border-radius:18px;
-      background:rgba(255,255,255,.08);
-      border:1px dashed rgba(255,255,255,.18);
-      opacity:.8;
-      text-align:center;
-    }
-    @media (max-width:640px){
-      body{padding:10px}
-      .content{padding:10px 12px 14px}
-      .banner{font-size:16px; padding:10px 12px}
-      .grid{max-width:100%}
-      .cell{font-size:14px;border-radius:7px}
-      .entry{align-items:flex-start}
-    }
+    :root{--midnight:#2D1B4E;--plum:#4A2D7A;--lavender:#9B7EC8;--rose:#C4829A;--pink:#E8C4D0;--cream:#FAF0F5;--white:#ffffff;--border:rgba(255,255,255,.16);--shadow:0 18px 50px rgba(0,0,0,.22)}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(-45deg,var(--midnight),var(--plum),var(--lavender),var(--rose));background-size:400% 400%;animation:sky 18s ease infinite;color:var(--white);min-height:100vh;padding:14px} @keyframes sky{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .wrap{max-width:760px;margin:0 auto}.card{background:rgba(0,0,0,.28);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}.banner{background:linear-gradient(90deg, rgba(155,126,200,.96), rgba(196,130,154,.96), rgba(232,196,208,.96));color:#2a143e;padding:12px 16px;font-weight:700;text-align:center;letter-spacing:.1px;font-size:19px;line-height:1.25}.content{padding:12px 14px 16px}.puzzle{margin:2px 0 10px}.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:470px;margin:0 auto}.cell{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-weight:700;font-size:16px;letter-spacing:.02em;color:rgba(255,255,255,.95)}
+    .submit-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px;margin:10px 0 12px}.form-row{display:flex;gap:10px;flex-wrap:wrap} input[type="text"]{flex:1 1 300px;border:none;outline:none;border-radius:14px;padding:13px 15px;background:rgba(255,255,255,.94);color:#2a143e;font-size:15px} button{border:none;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer;background:linear-gradient(90deg,var(--lavender),var(--pink));color:#2a143e;transition:transform .15s ease, opacity .2s ease} button:hover{transform:translateY(-1px)} button:disabled{opacity:.6;cursor:not-allowed;transform:none}
+    .helper{margin-top:8px;font-size:13px;opacity:.82;line-height:1.45}.status{margin-top:8px;min-height:18px;font-size:13px;opacity:.85}.wall-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:10px;flex-wrap:wrap}.wall-head h3{margin:0;font-size:16px;color:var(--cream)}.count{font-size:13px;opacity:.78;line-height:1.45}.entries{display:grid;gap:10px}.entry{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:14px}.entry-word{font-size:18px;font-weight:700;word-break:break-word}.entry-meta{margin-top:5px;font-size:12px;opacity:.72;line-height:1.5}.like-btn{flex:0 0 auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.14);padding:10px 14px;min-width:74px}.empty{padding:18px;border-radius:18px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.18);opacity:.8;text-align:center}@media (max-width:640px){body{padding:12px}.content{padding:12px} .banner{font-size:18px}.cell{font-size:14px}.entry{align-items:flex-start}}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="banner">#Risefor65 Gratitude List: Type the first 3 words you find</div>
-      <div class="content">
-        <div class="puzzle">
-          <div class="grid">
-            <div class="cell hot">F</div>
-            <div class="cell hot">A</div>
-            <div class="cell">M</div>
-            <div class="cell hot">I</div>
-            <div class="cell hot">L</div>
-            <div class="cell hot">Y</div>
-            <div class="cell hot">H</div>
-            <div class="cell hot">O</div>
-            <div class="cell">M</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">W</div>
-            <div class="cell hot">A</div>
-            <div class="cell hot">T</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">R</div>
-            <div class="cell hot">F</div>
-            <div class="cell hot">A</div>
-            <div class="cell hot">I</div>
-            <div class="cell hot">T</div>
-            <div class="cell hot">H</div>
-            <div class="cell hot">F</div>
-            <div class="cell hot">O</div>
-            <div class="cell hot">O</div>
-            <div class="cell hot">D</div>
-            <div class="cell">M</div>
-            <div class="cell hot">U</div>
-            <div class="cell hot">S</div>
-            <div class="cell hot">I</div>
-            <div class="cell hot">C</div>
-            <div class="cell">Q</div>
-            <div class="cell hot">N</div>
-            <div class="cell hot">A</div>
-            <div class="cell hot">T</div>
-            <div class="cell hot">U</div>
-            <div class="cell hot">R</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">J</div>
-            <div class="cell hot">O</div>
-            <div class="cell hot">Y</div>
-            <div class="cell">X</div>
-            <div class="cell hot">P</div>
-            <div class="cell hot">U</div>
-            <div class="cell hot">R</div>
-            <div class="cell hot">P</div>
-            <div class="cell hot">O</div>
-            <div class="cell hot">S</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">C</div>
-            <div class="cell hot">A</div>
-            <div class="cell hot">R</div>
-            <div class="cell hot">P</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">A</div>
-            <div class="cell hot">C</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">B</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">D</div>
-            <div class="cell">Q</div>
-            <div class="cell">V</div>
-            <div class="cell hot">H</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">A</div>
-            <div class="cell hot">L</div>
-            <div class="cell hot">T</div>
-            <div class="cell hot">H</div>
-            <div class="cell hot">R</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">S</div>
-            <div class="cell hot">T</div>
-            <div class="cell hot">B</div>
-            <div class="cell hot">R</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">A</div>
-            <div class="cell hot">T</div>
-            <div class="cell hot">H</div>
-            <div class="cell">X</div>
-            <div class="cell">Q</div>
-            <div class="cell">V</div>
-            <div class="cell">K</div>
-            <div class="cell hot">F</div>
-            <div class="cell hot">R</div>
-            <div class="cell hot">I</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">N</div>
-            <div class="cell hot">D</div>
-            <div class="cell hot">S</div>
-            <div class="cell">Q</div>
-            <div class="cell">X</div>
-            <div class="cell">M</div>
-            <div class="cell">K</div>
-            <div class="cell hot">I</div>
-            <div class="cell hot">N</div>
-            <div class="cell hot">D</div>
-            <div class="cell hot">N</div>
-            <div class="cell hot">E</div>
-            <div class="cell hot">S</div>
-            <div class="cell hot">S</div>
-            <div class="cell">Q</div>
-            <div class="cell">V</div>
-          </div>
-        </div>
-
-        <div class="submit-box">
-          <div class="form-row">
-            <input id="entryInput" type="text" maxlength="120" placeholder="Type your 3 words, e.g. family, water, music" />
-            <button id="submitBtn">Publish</button>
-          </div>
-          <div class="helper">Use the first 3 words you notice. If the same 3-word answer is already on the wall, typing it or tapping +1 does the same thing.</div>
-          <div class="status" id="status"></div>
-        </div>
-
-        <div class="wall-head">
-          <h3>Shared gratitude wall</h3>
-          <div class="count" id="countText">Loading...</div>
-        </div>
-        <div class="entries" id="entries"></div>
-      </div>
-    </div>
-  </div>
-
+  <div class="wrap"><div class="card"><div class="banner">#Risefor65 Gratitude List:<br>Type the first 3 words you find</div><div class="content">
+    <div class="puzzle"><div class="grid" aria-label="gratitude word search">
+      <div class="cell">F</div><div class="cell">A</div><div class="cell">M</div><div class="cell">I</div><div class="cell">L</div><div class="cell">Y</div><div class="cell">W</div><div class="cell">A</div><div class="cell">T</div><div class="cell">E</div>
+      <div class="cell">M</div><div class="cell">U</div><div class="cell">S</div><div class="cell">I</div><div class="cell">C</div><div class="cell">F</div><div class="cell">O</div><div class="cell">O</div><div class="cell">D</div><div class="cell">R</div>
+      <div class="cell">Y</div><div class="cell">B</div><div class="cell">E</div><div class="cell">D</div><div class="cell">N</div><div class="cell">A</div><div class="cell">T</div><div class="cell">U</div><div class="cell">R</div><div class="cell">E</div>
+      <div class="cell">B</div><div class="cell">R</div><div class="cell">E</div><div class="cell">A</div><div class="cell">T</div><div class="cell">H</div><div class="cell">H</div><div class="cell">O</div><div class="cell">M</div><div class="cell">E</div>
+      <div class="cell">C</div><div class="cell">A</div><div class="cell">R</div><div class="cell">F</div><div class="cell">A</div><div class="cell">I</div><div class="cell">T</div><div class="cell">H</div><div class="cell">R</div><div class="cell">E</div>
+      <div class="cell">P</div><div class="cell">E</div><div class="cell">A</div><div class="cell">C</div><div class="cell">E</div><div class="cell">R</div><div class="cell">E</div><div class="cell">S</div><div class="cell">T</div><div class="cell">A</div>
+      <div class="cell">J</div><div class="cell">O</div><div class="cell">Y</div><div class="cell">P</div><div class="cell">U</div><div class="cell">R</div><div class="cell">P</div><div class="cell">O</div><div class="cell">S</div><div class="cell">E</div>
+      <div class="cell">F</div><div class="cell">R</div><div class="cell">I</div><div class="cell">E</div><div class="cell">N</div><div class="cell">D</div><div class="cell">S</div><div class="cell">L</div><div class="cell">O</div><div class="cell">V</div>
+      <div class="cell">C</div><div class="cell">R</div><div class="cell">E</div><div class="cell">A</div><div class="cell">T</div><div class="cell">I</div><div class="cell">V</div><div class="cell">I</div><div class="cell">T</div><div class="cell">Y</div>
+      <div class="cell">C</div><div class="cell">O</div><div class="cell">M</div><div class="cell">M</div><div class="cell">U</div><div class="cell">N</div><div class="cell">I</div><div class="cell">T</div><div class="cell">Y</div><div class="cell">Q</div>
+    </div></div>
+    <div class="submit-box"><div class="form-row"><input id="entryInput" type="text" maxlength="120" placeholder="Example: family, music, breath" /><button id="submitBtn">Publish</button></div><div class="helper">Type the first 3 words you notice. If you see your answer listed or one that you like, tap "+1".</div><div class="status" id="status"></div></div>
+    <div class="wall-head"><h3>Shared gratitude wall</h3><div class="count" id="countText">Loading...</div></div>
+    <div class="entries" id="entries"></div>
+  </div></div></div>
   <script>
-    const POLL_ID = 'risefor65-gratitude-wall-grouped-6';
+    const POLL_ID = 'risefor65-gratitude-wall-grouped-7';
     const API_URL = `/.netlify/functions/gratitude-wall?poll=${encodeURIComponent(POLL_ID)}`;
     const STORAGE_KEY = `${POLL_ID}-liked`;
-
     const inputEl = document.getElementById('entryInput');
     const submitBtn = document.getElementById('submitBtn');
     const entriesEl = document.getElementById('entries');
     const countTextEl = document.getElementById('countText');
     const statusEl = document.getElementById('status');
-
     let entries = [];
     let likedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     let isSubmitting = false;
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function formatRelative(ts) {
-      if (!ts) return 'just now';
-      const diff = Date.now() - ts;
-      const mins = Math.floor(diff / 60000);
-      if (mins < 1) return 'just now';
-      if (mins < 60) return `${mins}m ago`;
-      const hours = Math.floor(mins / 60);
-      if (hours < 24) return `${hours}h ago`;
-      const days = Math.floor(hours / 24);
-      return `${days}d ago`;
-    }
-
-    async function loadWall(showLoading = true) {
-      if (showLoading) countTextEl.textContent = 'Loading...';
-      try {
-        const res = await fetch(API_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        entries = Array.isArray(data.entries) ? data.entries : [];
-        renderEntries();
-      } catch (err) {
-        console.error(err);
-        countTextEl.textContent = 'Could not update live results';
-      }
-    }
-
-    async function addEntry() {
-      const text = inputEl.value.trim();
-      if (!text || isSubmitting) return;
-      isSubmitting = true;
-      submitBtn.disabled = true;
-      statusEl.textContent = 'Publishing...';
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'add', text })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        entries = Array.isArray(data.entries) ? data.entries : [];
-        inputEl.value = '';
-        statusEl.textContent = 'Published.';
-        renderEntries();
-      } catch (err) {
-        console.error(err);
-        statusEl.textContent = 'Could not publish right now.';
-      } finally {
-        isSubmitting = false;
-        submitBtn.disabled = false;
-        setTimeout(() => {
-          if (statusEl.textContent === 'Published.') statusEl.textContent = '';
-        }, 1800);
-      }
-    }
-
-    async function plusOne(id) {
-      if (likedMap[id]) return;
-      likedMap[id] = true;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(likedMap));
-      renderEntries();
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'like', id })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        entries = Array.isArray(data.entries) ? data.entries : entries;
-        renderEntries();
-      } catch (err) {
-        console.error(err);
-        delete likedMap[id];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(likedMap));
-        renderEntries();
-      }
-    }
-
-    function totalResponses() {
-      return entries.reduce((sum, entry) => sum + Number(entry.count || 0), 0);
-    }
-
-    function renderEntries() {
-      const unique = entries.length;
-      const responses = totalResponses();
-      countTextEl.textContent = `${responses} total ${responses === 1 ? 'response' : 'responses'} • ${unique} unique ${unique === 1 ? 'answer' : 'answers'}`;
-
-      if (!entries.length) {
-        entriesEl.innerHTML = '<div class="empty">Be the first to post your 3 gratitude words.</div>';
-        return;
-      }
-
-      entriesEl.innerHTML = entries
-        .slice()
-        .sort((a, b) => (Number(b.count || 0) - Number(a.count || 0)) || (b.updatedAt || 0) - (a.updatedAt || 0))
-        .map(entry => `
-          <div class="entry">
-            <div>
-              <div class="entry-word">${escapeHtml(entry.text || '')}</div>
-              <div class="entry-meta">${entry.count || 0} total • Last activity ${formatRelative(entry.updatedAt || entry.createdAt)}</div>
-            </div>
-            <button class="like-btn" ${likedMap[entry.id] ? 'disabled' : ''} onclick="plusOne('${entry.id}')">+1</button>
-          </div>
-        `)
-        .join('');
-    }
-
-    submitBtn.addEventListener('click', addEntry);
-    inputEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') addEntry();
-    });
-
-    loadWall(true);
-    setInterval(() => loadWall(false), 10000);
-    window.plusOne = plusOne;
+    function escapeHtml(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+    function formatRelative(ts){if(!ts) return 'just now'; const diff=Date.now()-ts; const mins=Math.floor(diff/60000); if(mins<1) return 'just now'; if(mins<60) return `${mins}m ago`; const hours=Math.floor(mins/60); if(hours<24) return `${hours}h ago`; const days=Math.floor(hours/24); return `${days}d ago`;}
+    async function loadWall(showLoading=true){if(showLoading) countTextEl.textContent='Loading...'; try{const res=await fetch(API_URL,{cache:'no-store'}); if(!res.ok) throw new Error(`HTTP ${res.status}`); const data=await res.json(); entries=Array.isArray(data.entries)?data.entries:[]; renderEntries();}catch(err){console.error(err); countTextEl.textContent='Could not update live results';}}
+    async function addEntry(){const text=inputEl.value.trim(); if(!text||isSubmitting) return; isSubmitting=true; submitBtn.disabled=true; statusEl.textContent='Publishing...'; try{const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'add',text})}); if(!res.ok) throw new Error(`HTTP ${res.status}`); const data=await res.json(); entries=Array.isArray(data.entries)?data.entries:[]; inputEl.value=''; statusEl.textContent='Published.'; renderEntries();}catch(err){console.error(err); statusEl.textContent='Could not publish right now.';}finally{isSubmitting=false; submitBtn.disabled=false; setTimeout(()=>{if(statusEl.textContent==='Published.') statusEl.textContent='';},1800);}}
+    async function plusOne(id){ if(likedMap[id]||isSubmitting) return; likedMap[id]=true; localStorage.setItem(STORAGE_KEY, JSON.stringify(likedMap)); renderEntries(); try{const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'like',id})}); if(!res.ok) throw new Error(`HTTP ${res.status}`); const data=await res.json(); entries=Array.isArray(data.entries)?data.entries:entries; renderEntries();}catch(err){console.error(err); delete likedMap[id]; localStorage.setItem(STORAGE_KEY, JSON.stringify(likedMap)); renderEntries();}}
+    function totalResponses(){return entries.reduce((sum,entry)=>sum+Number(entry.count||0),0);}
+    function renderEntries(){const unique=entries.length; const responses=totalResponses(); countTextEl.textContent=`${responses} total ${responses===1?'response':'responses'} • ${unique} unique ${unique===1?'answer':'answers'}`; if(!entries.length){entriesEl.innerHTML='<div class="empty">Be the first to post your 3 gratitude words.</div>'; return;} entriesEl.innerHTML=entries.slice().sort((a,b)=>(Number(b.count||0)-Number(a.count||0))||((b.updatedAt||0)-(a.updatedAt||0))).map(entry=>`<div class="entry"><div><div class="entry-word">${escapeHtml(entry.text||'')}</div><div class="entry-meta">${entry.count||0} total • Last activity ${formatRelative(entry.updatedAt||entry.createdAt)}</div></div><button type="button" class="like-btn" data-id="${entry.id}" ${likedMap[entry.id]?'disabled':''}>+1</button></div>`).join(''); entriesEl.querySelectorAll('.like-btn').forEach(btn=>{btn.addEventListener('click',()=>plusOne(btn.dataset.id));});}
+    submitBtn.addEventListener('click', addEntry); inputEl.addEventListener('keydown',(e)=>{if(e.key==='Enter') addEntry();}); loadWall(true); setInterval(()=>loadWall(false),10000);
   </script>
 </body>
 </html>
